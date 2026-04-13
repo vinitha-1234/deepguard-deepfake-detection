@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+
+# Dataset folders (too large for GitHub)
+small_dataset/
+dataset/
+kaggle_dataset/
+temp_download/
+new_dataset/
+
+# Uploaded images
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

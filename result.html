@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deepfake Detection Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background: #f4f4f4; }
+        h1 { color: #333; }
+        .card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .FAKE { color: red; font-size: 28px; font-weight: bold; }
+        .REAL { color: green; font-size: 28px; font-weight: bold; }
+        .hash { word-break: break-all; font-family: monospace; font-size: 13px; color: #555; }
+        .block-box { background: #1e1e2e; color: #cdd6f4; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 13px; line-height: 1.8; }
+        .block-box span { color: #89b4fa; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 12px; padding: 8px 16px; background: #333; color: white; border-radius: 6px; text-decoration: none; }
+        .nav a:hover { background: #555; }
+        img { border-radius: 8px; max-width: 300px; }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="/">⬆ Upload</a>
+        <a href="/history">📋 History</a>
+        <a href="/blockchain">🔗 Blockchain</a>
+    </div>
+
+    <h1>Detection Result</h1>
+
+    <!-- Prediction Result -->
+    <div class="card">
+        <img src="/{{ filepath }}" alt="Uploaded Image"><br><br>
+        <p>File: <strong>{{ filename }}</strong></p>
+        <p>Prediction:
+            {% if "FAKE" in result %}
+                <span class="FAKE">{{ result }}</span>
+            {% else %}
+                <span class="REAL">{{ result }}</span>
+            {% endif %}
+        </p>
+        <p>Confidence Score: <strong>{{ "%.4f"|format(confidence) }}</strong></p>
+        <p>SHA256 Hash:</p>
+        <p class="hash">{{ file_hash }}</p>
+    </div>
+
+    <!-- Blockchain Block Details -->
+    <div class="card">
+        <h2>🔗 Blockchain Block Created</h2>
+        <div class="block-box">
+            <span>Index:</span> {{ block.index }}<br>
+            <span>Image:</span> {{ block.image_name }}<br>
+            <span>Prediction:</span> {{ block.prediction }}<br>
+            <span>Confidence:</span> {{ block.confidence }}<br>
+            <span>Timestamp:</span> {{ block.timestamp }}<br>
+            <span>Image Hash:</span> {{ block.image_hash }}<br>
+            <span>Previous Hash:</span> {{ block.previous_hash }}<br>
+            <span>Block Hash:</span> {{ block.hash }}
+        </div>
+    </div>
+
+    <a href="/">⬆ Upload Another Image</a>
+
+</body>
+</html>

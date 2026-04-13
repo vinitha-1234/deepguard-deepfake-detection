@@ -1,0 +1,442 @@
+[
+    {
+        "index": 0,
+        "image_name": "genesis",
+        "prediction": "N/A",
+        "confidence": 0.0,
+        "image_hash": "0",
+        "previous_hash": "0",
+        "hash": "1f3a8272a8831b0866fe1bd7673ea256d1b200d2034b02dac4f6e75acfd1466e",
+        "timestamp": "2026-04-08 17:43:10.465388"
+    },
+    {
+        "index": 1,
+        "image_name": "real_image_2",
+        "prediction": "REAL",
+        "confidence": 0.4085721969604492,
+        "image_hash": "26ffb47f05d088ece10610283d6120c5265c816e0efe6ab58a643f657cd09cee",
+        "previous_hash": "1f3a8272a8831b0866fe1bd7673ea256d1b200d2034b02dac4f6e75acfd1466e",
+        "hash": "5174372177e49db7dd729ce2284f02dd1f678f62491cd49b3725d9896a0563ac",
+        "timestamp": "2026-04-08 17:43:10.465671"
+    },
+    {
+        "index": 2,
+        "image_name": "real_image_2",
+        "prediction": "REAL",
+        "confidence": 0.4085721969604492,
+        "image_hash": "26ffb47f05d088ece10610283d6120c5265c816e0efe6ab58a643f657cd09cee",
+        "previous_hash": "5174372177e49db7dd729ce2284f02dd1f678f62491cd49b3725d9896a0563ac",
+        "hash": "2c6155960613145aa9f4ae2c49376f9458a05aeee17b27e3d33698e58439455e",
+        "timestamp": "2026-04-08 17:43:17.610496"
+    },
+    {
+        "index": 3,
+        "image_name": "real_image_1",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.9961283802986145,
+        "image_hash": "e547f006a41d04436af040bfb45edd5000bc07dc926b8db33d82a578b370dd4c",
+        "previous_hash": "2c6155960613145aa9f4ae2c49376f9458a05aeee17b27e3d33698e58439455e",
+        "hash": "8712e665de59d014529a6ad9e92ac5b3e68eb3b0f4473f5670e25295b1d6c835",
+        "timestamp": "2026-04-08 17:53:26.029275"
+    },
+    {
+        "index": 4,
+        "image_name": "real_image_1",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.9961283802986145,
+        "image_hash": "e547f006a41d04436af040bfb45edd5000bc07dc926b8db33d82a578b370dd4c",
+        "previous_hash": "8712e665de59d014529a6ad9e92ac5b3e68eb3b0f4473f5670e25295b1d6c835",
+        "hash": "331c927ded4f7a91ef41c4c6e09ca4bf3de94cac0035561e1a4fe665d537399b",
+        "timestamp": "2026-04-08 17:53:31.329500"
+    },
+    {
+        "index": 5,
+        "image_name": "real_image_2",
+        "prediction": "REAL",
+        "confidence": 0.4085721969604492,
+        "image_hash": "26ffb47f05d088ece10610283d6120c5265c816e0efe6ab58a643f657cd09cee",
+        "previous_hash": "331c927ded4f7a91ef41c4c6e09ca4bf3de94cac0035561e1a4fe665d537399b",
+        "hash": "2ef94b30be4d1d52ad66be08307cc3f26e1840a1edbb8655fecf2489cf2a43ae",
+        "timestamp": "2026-04-08 17:56:55.279618"
+    },
+    {
+        "index": 6,
+        "image_name": "real_image_2",
+        "prediction": "REAL",
+        "confidence": 0.4085721969604492,
+        "image_hash": "26ffb47f05d088ece10610283d6120c5265c816e0efe6ab58a643f657cd09cee",
+        "previous_hash": "2ef94b30be4d1d52ad66be08307cc3f26e1840a1edbb8655fecf2489cf2a43ae",
+        "hash": "7ca3eab36f904faeea86af0a3e08ff5133740895469abefaacbfbd0aac8e2b90",
+        "timestamp": "2026-04-08 17:57:19.266753"
+    },
+    {
+        "index": 7,
+        "image_name": "real_image_2",
+        "prediction": "REAL",
+        "confidence": 0.4085721969604492,
+        "image_hash": "26ffb47f05d088ece10610283d6120c5265c816e0efe6ab58a643f657cd09cee",
+        "previous_hash": "7ca3eab36f904faeea86af0a3e08ff5133740895469abefaacbfbd0aac8e2b90",
+        "hash": "97c4a91e24a8cd9e2274bc4cfb762339e89faa2ab827ba6663b66d73e1e04943",
+        "timestamp": "2026-04-08 18:00:27.626320"
+    },
+    {
+        "index": 8,
+        "image_name": "deepfake image_2",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.8403715491294861,
+        "image_hash": "3f78f2196561ccac9ce082f81498d49a205d2ff578ef66f8dc7ca0945fe62802",
+        "previous_hash": "97c4a91e24a8cd9e2274bc4cfb762339e89faa2ab827ba6663b66d73e1e04943",
+        "hash": "e6272a0d0cb001b5cccb2b98849dcb35ed08e55c544b11298469dd4d71119aa1",
+        "timestamp": "2026-04-08 18:03:27.826402"
+    },
+    {
+        "index": 9,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "e6272a0d0cb001b5cccb2b98849dcb35ed08e55c544b11298469dd4d71119aa1",
+        "hash": "d2005f00beb3c868230d36810fa2110fffed96d1a78b953938f775add98cfd78",
+        "timestamp": "2026-04-08 18:03:44.948922"
+    },
+    {
+        "index": 10,
+        "image_name": "real_image_1",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.9961283802986145,
+        "image_hash": "e547f006a41d04436af040bfb45edd5000bc07dc926b8db33d82a578b370dd4c",
+        "previous_hash": "d2005f00beb3c868230d36810fa2110fffed96d1a78b953938f775add98cfd78",
+        "hash": "8aa0384e8b196d09e4f5c64438d8141823f9fc44cfc0d6a91e7a86950c99bfe5",
+        "timestamp": "2026-04-08 18:06:59.301281"
+    },
+    {
+        "index": 11,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "8aa0384e8b196d09e4f5c64438d8141823f9fc44cfc0d6a91e7a86950c99bfe5",
+        "hash": "20d909b3b4b70fc7f207735b4ff10255991f731ba8aa8246c83483338d403715",
+        "timestamp": "2026-04-08 18:10:37.740699"
+    },
+    {
+        "index": 12,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "20d909b3b4b70fc7f207735b4ff10255991f731ba8aa8246c83483338d403715",
+        "hash": "a13190a4ccb5ce50ed9f805474790d75893e109ddbe37ab03e4bfa24da86c34d",
+        "timestamp": "2026-04-08 18:11:26.285496"
+    },
+    {
+        "index": 13,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "a13190a4ccb5ce50ed9f805474790d75893e109ddbe37ab03e4bfa24da86c34d",
+        "hash": "99de268e69e428b89c0c554caad41422f1f3677da4a999206c3d88a42990b9e0",
+        "timestamp": "2026-04-08 18:22:55.906598"
+    },
+    {
+        "index": 14,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "99de268e69e428b89c0c554caad41422f1f3677da4a999206c3d88a42990b9e0",
+        "hash": "859c72828c31d639df2f1b2f12b4a3575b72789ba1afbc0915a748181c6ac134",
+        "timestamp": "2026-04-08 18:24:47.633646"
+    },
+    {
+        "index": 15,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "859c72828c31d639df2f1b2f12b4a3575b72789ba1afbc0915a748181c6ac134",
+        "hash": "655167f9779a34a774ed08e2d55fb0974d5484c3343d4bbcaca7f8bb19aae871",
+        "timestamp": "2026-04-08 18:25:14.466552"
+    },
+    {
+        "index": 16,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "655167f9779a34a774ed08e2d55fb0974d5484c3343d4bbcaca7f8bb19aae871",
+        "hash": "5dcc860e0cbb436ab09b8a3435f9abb7d9f799e0889673dc59cdc2ae8527305e",
+        "timestamp": "2026-04-08 18:27:18.606162"
+    },
+    {
+        "index": 17,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "5dcc860e0cbb436ab09b8a3435f9abb7d9f799e0889673dc59cdc2ae8527305e",
+        "hash": "305345c13cb3cf7a5d5b688f4f704f3f9ff15e8b2d6f762016702814494d14a2",
+        "timestamp": "2026-04-08 18:29:39.400059"
+    },
+    {
+        "index": 18,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.6817092299461365,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "305345c13cb3cf7a5d5b688f4f704f3f9ff15e8b2d6f762016702814494d14a2",
+        "hash": "5ad00011d4254da0063cb16af71c8e385d94f0dffdded26a90c594f3823e22a8",
+        "timestamp": "2026-04-09 08:36:45.392128"
+    },
+    {
+        "index": 19,
+        "image_name": "bhanu.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.38388240337371826,
+        "image_hash": "e1aae8ccbb2ccc541da3c30c2829276a7096535a3d485616ff74b4000c04fb3b",
+        "previous_hash": "5ad00011d4254da0063cb16af71c8e385d94f0dffdded26a90c594f3823e22a8",
+        "hash": "4e0f36c25bc1147a1909f8ac9c237bbf57f248074d50bf29b3f942c7f36cdb28",
+        "timestamp": "2026-04-10 15:22:49.822157"
+    },
+    {
+        "index": 20,
+        "image_name": "Untitled.jpeg",
+        "prediction": "REAL",
+        "confidence": 0.6404522657394409,
+        "image_hash": "7ab47d331f4c78954d67270204a3dee4ac5d54720af27e57b1e62c177c503751",
+        "previous_hash": "4e0f36c25bc1147a1909f8ac9c237bbf57f248074d50bf29b3f942c7f36cdb28",
+        "hash": "4a13ea943c278548bc2cd752178f73e01c67b80bf60f575518479ebf37d3f680",
+        "timestamp": "2026-04-10 15:33:10.099567"
+    },
+    {
+        "index": 21,
+        "image_name": "WhatsApp Image 2026-04-10 at 21.07.31.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.4921948313713074,
+        "image_hash": "5e13e935c8d303360c56bfe9315ac104c3534b466c6359115546ee51d1978e16",
+        "previous_hash": "4a13ea943c278548bc2cd752178f73e01c67b80bf60f575518479ebf37d3f680",
+        "hash": "5316259e431ef8b1a2a139cabcc02fa132ee7bffd32f8425c5b12f88d5b992f4",
+        "timestamp": "2026-04-10 15:38:24.533030"
+    },
+    {
+        "index": 22,
+        "image_name": "zoro.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.4997815489768982,
+        "image_hash": "08a9eeb326f2fc20f4280ade8b3443499efc2a6a87e973e7be2485c8a59e4f9f",
+        "previous_hash": "5316259e431ef8b1a2a139cabcc02fa132ee7bffd32f8425c5b12f88d5b992f4",
+        "hash": "c0e6012a9a6efde412cee5a38e209015439ad62872d619dcf41c22bb6468a205",
+        "timestamp": "2026-04-10 15:38:50.617947"
+    },
+    {
+        "index": 23,
+        "image_name": "20250715_131207(1).jpg",
+        "prediction": "REAL",
+        "confidence": 0.5814492702484131,
+        "image_hash": "4220157ff7d29b6fe83e00238814da7d9c33cc6f7cf8ec07302e2734669e3352",
+        "previous_hash": "c0e6012a9a6efde412cee5a38e209015439ad62872d619dcf41c22bb6468a205",
+        "hash": "9fa06ce8b4e012caa3fae0381c15eb565cb63f5b4e13df5689541e768dd57887",
+        "timestamp": "2026-04-10 15:39:09.081429"
+    },
+    {
+        "index": 24,
+        "image_name": "20250715_131207.jpg",
+        "prediction": "REAL",
+        "confidence": 0.5814492702484131,
+        "image_hash": "4220157ff7d29b6fe83e00238814da7d9c33cc6f7cf8ec07302e2734669e3352",
+        "previous_hash": "9fa06ce8b4e012caa3fae0381c15eb565cb63f5b4e13df5689541e768dd57887",
+        "hash": "e673059d4638923be3cd16307297be5572e3122c074038e52c8cf4c779888d9d",
+        "timestamp": "2026-04-10 15:40:26.431304"
+    },
+    {
+        "index": 25,
+        "image_name": "WhatsApp Image 2026-04-10 at 21.07.31.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.32899269461631775,
+        "image_hash": "5e13e935c8d303360c56bfe9315ac104c3534b466c6359115546ee51d1978e16",
+        "previous_hash": "e673059d4638923be3cd16307297be5572e3122c074038e52c8cf4c779888d9d",
+        "hash": "14406542c15632284698cb284d6488c4b8046ad9004d3c3eab3684af146fac6c",
+        "timestamp": "2026-04-10 17:07:35.397555"
+    },
+    {
+        "index": 26,
+        "image_name": "WhatsApp Image 2026-04-10 at 21.07.31.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.32899269461631775,
+        "image_hash": "5e13e935c8d303360c56bfe9315ac104c3534b466c6359115546ee51d1978e16",
+        "previous_hash": "14406542c15632284698cb284d6488c4b8046ad9004d3c3eab3684af146fac6c",
+        "hash": "8e6948617bc2dc2f6bb9e75a36486557769bec4ee6b1b59f60eee534452dbc3d",
+        "timestamp": "2026-04-10 17:07:49.127630"
+    },
+    {
+        "index": 27,
+        "image_name": "WhatsApp Image 2026-04-10 at 22.16.35.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.21529391407966614,
+        "image_hash": "8b1e50c5a2df433af8ab522388f8ae8feee41da8c333f00f6482426438fe0381",
+        "previous_hash": "8e6948617bc2dc2f6bb9e75a36486557769bec4ee6b1b59f60eee534452dbc3d",
+        "hash": "0f338eab68a31f882e853b13a426ca6f92ee781be3c5460df9f93480be46009f",
+        "timestamp": "2026-04-10 17:10:03.242667"
+    },
+    {
+        "index": 28,
+        "image_name": "20250715_131207(1).jpg",
+        "prediction": "REAL",
+        "confidence": 0.6991590261459351,
+        "image_hash": "4220157ff7d29b6fe83e00238814da7d9c33cc6f7cf8ec07302e2734669e3352",
+        "previous_hash": "0f338eab68a31f882e853b13a426ca6f92ee781be3c5460df9f93480be46009f",
+        "hash": "58b5c47c11c1ae6f3be1eb99b170d11063a23e152fca196804809c36e2b5931c",
+        "timestamp": "2026-04-10 17:10:19.045493"
+    },
+    {
+        "index": 29,
+        "image_name": "WhatsApp Image 2026-04-10 at 22.16.35.jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.21529391407966614,
+        "image_hash": "8b1e50c5a2df433af8ab522388f8ae8feee41da8c333f00f6482426438fe0381",
+        "previous_hash": "58b5c47c11c1ae6f3be1eb99b170d11063a23e152fca196804809c36e2b5931c",
+        "hash": "72aa5a6392108c4557a955e68eb64b5a9fa9fb685692d37502a0eb1f760d5a3d",
+        "timestamp": "2026-04-10 17:10:44.862009"
+    },
+    {
+        "index": 30,
+        "image_name": "WhatsApp Image 2026-04-10 at 22.16.35(1).jpeg",
+        "prediction": "FAKE (Deepfake)",
+        "confidence": 0.12845122814178467,
+        "image_hash": "f80edadf9cada53e37d56be507deab36be9cfa512f9fcf1f1bc91c5290e94070",
+        "previous_hash": "72aa5a6392108c4557a955e68eb64b5a9fa9fb685692d37502a0eb1f760d5a3d",
+        "hash": "a3fd46823b643b097d85bd3f435791507ae4d9e6926e775365a31b41d1d2bf82",
+        "timestamp": "2026-04-10 17:10:54.624607"
+    },
+    {
+        "index": 31,
+        "image_name": "WhatsApp Image 2026-04-10 at 22.16.35(1).jpeg",
+        "prediction": "REAL",
+        "confidence": 0.8729555010795593,
+        "image_hash": "f80edadf9cada53e37d56be507deab36be9cfa512f9fcf1f1bc91c5290e94070",
+        "previous_hash": "a3fd46823b643b097d85bd3f435791507ae4d9e6926e775365a31b41d1d2bf82",
+        "hash": "eb470d9f53544d4c3245fe4cd24eb24214324afbd24173111ac5eaf0ee1c0fbb",
+        "timestamp": "2026-04-11 15:17:58.428313"
+    },
+    {
+        "index": 32,
+        "image_name": "WhatsApp Image 2026-04-10 at 21.07.31.jpeg",
+        "prediction": "REAL",
+        "confidence": 0.972586989402771,
+        "image_hash": "5e13e935c8d303360c56bfe9315ac104c3534b466c6359115546ee51d1978e16",
+        "previous_hash": "eb470d9f53544d4c3245fe4cd24eb24214324afbd24173111ac5eaf0ee1c0fbb",
+        "hash": "e0f64b90539171ee2eab2a06cda1535efaa229dcec116eae3465d43c5c11d833",
+        "timestamp": "2026-04-11 15:18:20.198902"
+    },
+    {
+        "index": 33,
+        "image_name": "zoro.jpeg",
+        "prediction": "REAL",
+        "confidence": 0.9781137108802795,
+        "image_hash": "08a9eeb326f2fc20f4280ade8b3443499efc2a6a87e973e7be2485c8a59e4f9f",
+        "previous_hash": "e0f64b90539171ee2eab2a06cda1535efaa229dcec116eae3465d43c5c11d833",
+        "hash": "8084f677490fb7988527ce8eff1870ce9cd35c86b1477534b574b0ee4b5697ab",
+        "timestamp": "2026-04-11 15:20:44.853718"
+    },
+    {
+        "index": 34,
+        "image_name": "WhatsApp Image 2026-04-10 at 22.16.35.jpeg",
+        "prediction": "REAL",
+        "confidence": 0.8582519292831421,
+        "image_hash": "8b1e50c5a2df433af8ab522388f8ae8feee41da8c333f00f6482426438fe0381",
+        "previous_hash": "8084f677490fb7988527ce8eff1870ce9cd35c86b1477534b574b0ee4b5697ab",
+        "hash": "043067f258bc18a8b5e8d95115b2eda40d576d0ec46dea8e174fcd090f441fe7",
+        "timestamp": "2026-04-11 15:20:57.291464"
+    },
+    {
+        "index": 35,
+        "image_name": "webcam_capture.jpg",
+        "prediction": "REAL",
+        "confidence": 0.9226310849189758,
+        "image_hash": "82f7d7b8e78cdc2d51b63a9d16df91ec0da9692812e17fa64ac4b112fa214ba2",
+        "previous_hash": "043067f258bc18a8b5e8d95115b2eda40d576d0ec46dea8e174fcd090f441fe7",
+        "hash": "7e02bc0fbc677a81a3eecefae15c6f9109fd132604a019cfdc05ffb7d94810f5",
+        "timestamp": "2026-04-11 15:28:44.117149"
+    },
+    {
+        "index": 36,
+        "image_name": "webcam_capture.jpg",
+        "prediction": "REAL",
+        "confidence": 0.9885138273239136,
+        "image_hash": "2b2b767b774d39ab38abd04f65ed89816897d3f6f572434a07c1dad95c386de2",
+        "previous_hash": "7e02bc0fbc677a81a3eecefae15c6f9109fd132604a019cfdc05ffb7d94810f5",
+        "hash": "385f3f469e9aaf86fbbd99b0380fb0fd1ddccd399b5f5df15bcdf287c0dd61e3",
+        "timestamp": "2026-04-11 15:39:41.049962"
+    },
+    {
+        "index": 37,
+        "image_name": "webcam_capture.jpg",
+        "prediction": "REAL",
+        "confidence": 0.998874306678772,
+        "image_hash": "c520228df3a8573197eda1300168d8b80ca39ad3d86925056d7e18a97456e422",
+        "previous_hash": "385f3f469e9aaf86fbbd99b0380fb0fd1ddccd399b5f5df15bcdf287c0dd61e3",
+        "hash": "8fbec1b57d0d9090cc4a62d8d26de2cac4e4e55a6c691406cc9f9b14a098479a",
+        "timestamp": "2026-04-11 15:40:52.583801"
+    },
+    {
+        "index": 38,
+        "image_name": "webcam_capture.jpg",
+        "prediction": "REAL",
+        "confidence": 0.997935950756073,
+        "image_hash": "56a18cc241b961ad6dba73ececd839d818d1886041088da9edb40f8d8346707b",
+        "previous_hash": "8fbec1b57d0d9090cc4a62d8d26de2cac4e4e55a6c691406cc9f9b14a098479a",
+        "hash": "7f00a9d8af643449dfb64db958dda87c885bef0746cbf4b97045a50e664f530a",
+        "timestamp": "2026-04-11 15:41:26.754789"
+    },
+    {
+        "index": 39,
+        "image_name": "zoro.jpeg",
+        "prediction": "REAL",
+        "confidence": 0.9781137108802795,
+        "image_hash": "08a9eeb326f2fc20f4280ade8b3443499efc2a6a87e973e7be2485c8a59e4f9f",
+        "previous_hash": "7f00a9d8af643449dfb64db958dda87c885bef0746cbf4b97045a50e664f530a",
+        "hash": "154b2c7bb1c896563ef8e626bb8e7cb9d63b00ab8fa19b1c0ffc5e7830281505",
+        "timestamp": "2026-04-12 12:22:59.423853"
+    },
+    {
+        "index": 40,
+        "image_name": "zoro.jpeg",
+        "prediction": "REAL",
+        "confidence": 0.9781137108802795,
+        "image_hash": "08a9eeb326f2fc20f4280ade8b3443499efc2a6a87e973e7be2485c8a59e4f9f",
+        "previous_hash": "154b2c7bb1c896563ef8e626bb8e7cb9d63b00ab8fa19b1c0ffc5e7830281505",
+        "hash": "e5af73c054e92cfa3a8fee0c470c5fbe84f24f081357855a49466917c5d7be6a",
+        "timestamp": "2026-04-12 12:27:00.555148"
+    },
+    {
+        "index": 41,
+        "image_name": "WhatsApp Image 2026-04-10 at 22.16.35(1).jpeg",
+        "prediction": "REAL",
+        "confidence": 0.8729555010795593,
+        "image_hash": "f80edadf9cada53e37d56be507deab36be9cfa512f9fcf1f1bc91c5290e94070",
+        "previous_hash": "e5af73c054e92cfa3a8fee0c470c5fbe84f24f081357855a49466917c5d7be6a",
+        "hash": "3c6a3efdd428cf1b915dd8ddee154fb6f276900730bbb23713b12ae88084b917",
+        "timestamp": "2026-04-12 12:31:53.527596"
+    },
+    {
+        "index": 42,
+        "image_name": "webcam.jpg",
+        "prediction": "REAL",
+        "confidence": 0.9601820707321167,
+        "image_hash": "d06881fb852f8220dbe97150a7a48943f1f4b263483edf61d2b011ec150adc29",
+        "previous_hash": "3c6a3efdd428cf1b915dd8ddee154fb6f276900730bbb23713b12ae88084b917",
+        "hash": "6211b4cd482c38fc6d45be1ad462f1453217dd19cb68a1b508650b67c46650e0",
+        "timestamp": "2026-04-12 17:30:37.450192"
+    },
+    {
+        "index": 43,
+        "image_name": "webcam.jpg",
+        "prediction": "REAL",
+        "confidence": 0.9591807126998901,
+        "image_hash": "5dc58df18fd1d50461bff1091633aee4ebb190b8b5d266764072b4ee43ab1b83",
+        "previous_hash": "6211b4cd482c38fc6d45be1ad462f1453217dd19cb68a1b508650b67c46650e0",
+        "hash": "46ff6e25f1355276a3385fc1a79da6ff5a916a8a36c1df39ac74d9dbfe57e7dc",
+        "timestamp": "2026-04-13 08:09:17.361494"
+    }
+]

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>DeepGuard — History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --purple: #7c3aed;
+            --purple-light: #a78bfa;
+            --green: #22c55e;
+            --red: #ef4444;
+            --bg: #02020a;
+            --card: #08080f;
+            --border: #ffffff0a;
+            --text: #f1f5f9;
+            --muted: #475569;
+            --subtle: #0d0d1a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(#ffffff03 1px, transparent 1px),
+                linear-gradient(90deg, #ffffff03 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none; z-index: 0;
+        }
+        .bg-glow {
+            position: fixed;
+            top: -200px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 400px;
+            background: radial-gradient(ellipse, #7c3aed10 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 48px;
+            background: #02020acc;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-mark {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--purple), #2563eb);
+            border-radius: 10px;
+            display: flex; align-items: center;
+            justify-content: center; font-size: 18px;
+            box-shadow: 0 0 20px #7c3aed40;
+        }
+        .logo-text {
+            font-size: 18px; font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-sub {
+            font-size: 10px; color: var(--muted);
+            font-weight: 400; letter-spacing: 0.1em;
+            text-transform: uppercase;
+            -webkit-text-fill-color: var(--muted);
+        }
+        .nav-pills {
+            display: flex; gap: 4px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px; padding: 4px;
+        }
+        .nav-pills a {
+            padding: 8px 20px; border-radius: 9px;
+            text-decoration: none; font-size: 13px;
+            font-weight: 500; color: var(--muted);
+            transition: all 0.2s;
+        }
+        .nav-pills a:hover { color: var(--text); background: #ffffff08; }
+        .nav-pills a.active {
+            color: var(--purple-light);
+            background: #7c3aed15;
+            border: 1px solid #7c3aed25;
+        }
+        .nav-status {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; color: var(--muted);
+            padding: 6px 14px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+        }
+        .status-dot {
+            width: 7px; height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e80;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        .page {
+            position: relative; z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: linear-gradient(145deg, #0d0d1a, #08080f);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .stat-card:hover { border-color: #7c3aed30; }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #7c3aed20, transparent);
+        }
+        .stat-icon {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .stat-num {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .stat-num.purple {
+            background: linear-gradient(135deg, var(--purple-light), #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-num.green { color: var(--green); }
+        .stat-num.red { color: var(--red); }
+        .stat-num.white { color: var(--text); }
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Page header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .page-title { font-size: 22px; font-weight: 700; }
+        .page-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+        .new-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--purple), #2563eb);
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px #7c3aed25;
+            transition: all 0.2s;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .new-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* Search bar */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 16px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            background: #0d0d1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: #7c3aed50; }
+        .search-input::placeholder { color: #1e293b; }
+
+        /* Table card */
+        .table-card {
+            background: linear-gradient(145deg, #0d0d1a, #08080f);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .table-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #7c3aed30, transparent);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+
+        thead tr {
+            border-bottom: 1px solid #ffffff06;
+        }
+        thead th {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #1e293b;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ffffff04;
+            transition: background 0.15s;
+            cursor: default;
+        }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: #ffffff03; }
+
+        tbody td { padding: 16px 20px; font-size: 13px; }
+
+        .td-id {
+            font-size: 12px;
+            color: #1e293b;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .td-name {
+            color: #94a3b8;
+            font-weight: 500;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .badge.fake {
+            background: #ef444415;
+            color: #ef4444;
+            border: 1px solid #ef444425;
+        }
+        .badge.real {
+            background: #22c55e15;
+            color: #22c55e;
+            border: 1px solid #22c55e25;
+        }
+
+        /* Mini bar */
+        .mini-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 140px;
+        }
+        .mini-track {
+            flex: 1;
+            height: 6px;
+            background: #ffffff06;
+            border-radius: 100px;
+            overflow: hidden;
+        }
+        .mini-fill {
+            height: 100%;
+            border-radius: 100px;
+            transition: width 0.8s ease;
+        }
+        .mini-fill.fake { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+        .mini-fill.real { background: linear-gradient(90deg, #16a34a, #22c55e); }
+        .mini-pct {
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            min-width: 38px;
+            text-align: right;
+        }
+        .mini-pct.fake { color: #ef4444; }
+        .mini-pct.real { color: #22c55e; }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 80px 32px;
+            color: var(--muted);
+        }
+        .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+        .empty-title { font-size: 16px; font-weight: 600; color: #334155; margin-bottom: 8px; }
+        .empty-sub { font-size: 13px; color: #1e293b; }
+        .empty-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--purple), #2563eb);
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px;
+            color: #0f172a;
+            font-size: 12px;
+            border-top: 1px solid #ffffff04;
+            position: relative; z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-mark">🛡</div>
+            <div>
+                <div class="logo-text">DeepGuard</div>
+                <div class="logo-sub">AI Detection</div>
+            </div>
+        </a>
+        <div class="nav-pills">
+            <a href="/">🔍 Detect</a>
+            <a href="/history" class="active">📋 History</a>
+            <a href="/blockchain">⛓ Blockchain</a>
+        </div>
+        <div class="nav-status">
+            <div class="status-dot"></div>
+            Model Online
+        </div>
+    </nav>
+
+    <div class="page">
+
+        <!-- Stats -->
+        {% set total = data|length %}
+        {% set real_count = [] %}
+        {% set fake_count = [] %}
+        {% for row in data %}
+            {% if "FAKE" in row[2] %}
+                {% set _ = fake_count.append(1) %}
+            {% else %}
+                {% set _ = real_count.append(1) %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">🔍</div>
+                <div class="stat-num purple">{{ total }}</div>
+                <div class="stat-lbl">Total Scans</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-num green">{{ real_count|length }}</div>
+                <div class="stat-lbl">Real Images</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-num red">{{ fake_count|length }}</div>
+                <div class="stat-lbl">Deepfakes Found</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-num white">79.5%</div>
+                <div class="stat-lbl">Model Accuracy</div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="page-header">
+            <div>
+                <div class="page-title">Detection History</div>
+                <div class="page-sub">All images analysed by DeepGuard</div>
+            </div>
+            <a href="/" class="new-btn">🔍 New Scan</a>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+            <span class="search-icon">🔎</span>
+            <input type="text" class="search-input" id="search" placeholder="Search by filename or prediction..." onkeyup="filterTable()">
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+            {% if data %}
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Filename</th>
+                        <th>Verdict</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td class="td-id">{{ row[0] }}</td>
+                        <td class="td-name" title="{{ row[1] }}">{{ row[1] }}</td>
+                        <td>
+                            {% if "FAKE" in row[2] %}
+                                <span class="badge fake">⚠ DEEPFAKE</span>
+                            {% else %}
+                                <span class="badge real">✓ AUTHENTIC</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="mini-bar-wrap">
+                                <div class="mini-track">
+                                    <div class="mini-fill {% if 'FAKE' in row[2] %}fake{% else %}real{% endif %}"
+                                         style="width: {{ row[3] * 100 }}%"></div>
+                                </div>
+                                <span class="mini-pct {% if 'FAKE' in row[2] %}fake{% else %}real{% endif %}">
+                                    {{ "%.1f"|format(row[3] * 100) }}%
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <div class="empty-title">No scans yet</div>
+                <div class="empty-sub">Upload your first image to get started</div>
+                <a href="/" class="empty-btn">🔍 Start Scanning</a>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <footer>© 2026 DeepGuard — AI-Based Deepfake Detection with Blockchain Verification</footer>
+
+    <script>
+        function filterTable() {
+            const q = document.getElementById('search').value.toLowerCase();
+            document.querySelectorAll('#history-table tbody tr').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        }
+
+        // Animate bars on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.mini-fill').forEach(bar => {
+                const w = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => { bar.style.width = w; }, 100);
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>DeepGuard AI — Deepfake Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --purple: #7c3aed;
+            --purple-light: #a78bfa;
+            --blue: #2563eb;
+            --glow: #7c3aed40;
+            --bg: #02020a;
+            --card: #08080f;
+            --border: #ffffff0a;
+            --border-hover: #7c3aed40;
+            --text: #f1f5f9;
+            --muted: #475569;
+            --subtle: #0d0d1a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Animated background ── */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(#ffffff04 1px, transparent 1px),
+                linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-glow-1 {
+            position: fixed;
+            top: -200px; left: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, #7c3aed18 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatGlow 8s ease-in-out infinite;
+        }
+        .bg-glow-2 {
+            position: fixed;
+            bottom: -200px; right: -200px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #2563eb15 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatGlow 10s ease-in-out infinite reverse;
+        }
+        @keyframes floatGlow {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        /* ── Navbar ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 48px;
+            background: #02020acc;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .logo-mark {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--purple), #2563eb);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 0 20px var(--glow);
+        }
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-sub {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            -webkit-text-fill-color: var(--muted);
+        }
+        .nav-pills {
+            display: flex;
+            gap: 4px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+        }
+        .nav-pills a {
+            padding: 8px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-pills a:hover { color: var(--text); background: #ffffff08; }
+        .nav-pills a.active {
+            color: var(--purple-light);
+            background: #7c3aed15;
+            border: 1px solid #7c3aed25;
+        }
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            padding: 6px 14px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+        }
+        .status-dot {
+            width: 7px; height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e80;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        /* ── Hero ── */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 72px 24px 40px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            background: #7c3aed12;
+            border: 1px solid #7c3aed30;
+            border-radius: 100px;
+            font-size: 12px;
+            color: #a78bfa;
+            font-weight: 500;
+            margin-bottom: 28px;
+            letter-spacing: 0.02em;
+        }
+        h1 {
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.08;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+        h1 .line1 {
+            display: block;
+            background: linear-gradient(135deg, #fff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h1 .line2 {
+            display: block;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc {
+            font-size: 16px;
+            color: #64748b;
+            max-width: 440px;
+            margin: 0 auto 16px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+        .tag {
+            padding: 4px 12px;
+            background: #ffffff06;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 11px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* ── Upload area ── */
+        .upload-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* Tabs */
+        .tab-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tab-pill {
+            flex: 1;
+            padding: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+        .tab-pill:hover { border-color: var(--border-hover); color: var(--purple-light); }
+        .tab-pill.active {
+            background: #7c3aed15;
+            border-color: #7c3aed50;
+            color: var(--purple-light);
+            box-shadow: 0 0 24px #7c3aed15;
+        }
+
+        /* Glass card */
+        .glass-card {
+            background: linear-gradient(145deg, #0d0d1a, #08080f);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 80px #00000080;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #7c3aed40, transparent);
+        }
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, #7c3aed08 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Drop zone */
+        .drop-zone {
+            border: 1.5px dashed #ffffff10;
+            border-radius: 16px;
+            padding: 52px 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            position: relative;
+            background: #ffffff02;
+        }
+        .drop-zone::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: radial-gradient(ellipse at 50% 0%, #7c3aed08 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .drop-zone:hover::before, .drop-zone.dragover::before { opacity: 1; }
+        .drop-zone:hover { border-color: #7c3aed50; }
+        .drop-zone.dragover { border-color: var(--purple); box-shadow: 0 0 40px #7c3aed20; }
+
+        .dz-icon-wrap {
+            width: 64px; height: 64px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        .dz-icon-bg {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, #7c3aed20, #2563eb20);
+            border: 1px solid #7c3aed30;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: transform 0.3s;
+        }
+        .drop-zone:hover .dz-icon-bg { transform: scale(1.05); }
+        .dz-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .dz-sub {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .dz-link {
+            color: var(--purple-light);
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .dz-link:hover { text-decoration: underline; }
+        .dz-formats {
+            margin-top: 16px;
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+        .fmt-tag {
+            padding: 3px 10px;
+            background: #ffffff05;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 10px;
+            color: #334155;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        #fileInput { display: none; }
+
+        /* Preview */
+        #preview-box {
+            display: none;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        #preview-img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+        .preview-bar {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 16px 20px;
+            background: linear-gradient(transparent, #000000e0);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .preview-name { font-size: 13px; color: #cbd5e1; font-weight: 500; }
+        .preview-change-btn {
+            padding: 5px 14px;
+            background: #7c3aed30;
+            border: 1px solid #7c3aed50;
+            color: var(--purple-light);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        .preview-change-btn:hover { background: #7c3aed50; }
+
+        /* Webcam */
+        #webcam-section { display: none; }
+        .webcam-wrap {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #030308;
+            margin-bottom: 16px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        #webcam-feed {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            display: none;
+        }
+        .wc-placeholder {
+            text-align: center;
+            padding: 48px;
+            color: #1e293b;
+        }
+        .wc-placeholder .wc-icon { font-size: 40px; margin-bottom: 12px; }
+        .wc-placeholder p { font-size: 13px; }
+        #capture-canvas { display: none; }
+
+        #captured-preview {
+            display: none;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+            position: relative;
+        }
+        #captured-img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .wc-btns { display: flex; gap: 10px; margin-bottom: 16px; }
+        .btn-ghost {
+            flex: 1;
+            padding: 12px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-ghost:hover { border-color: var(--border-hover); color: var(--purple-light); }
+        .btn-ghost:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* Primary button */
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--purple), #2563eb);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s;
+            letter-spacing: 0.01em;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px #7c3aed30;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, #ffffff15, transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px #7c3aed40; }
+        .btn-primary:disabled {
+            background: #0f0f1a;
+            color: #1e293b;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Loading */
+        #loading, #webcam-loading {
+            display: none;
+            text-align: center;
+            margin-top: 16px;
+        }
+        .loading-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .spinner {
+            width: 14px; height: 14px;
+            border: 2px solid #1e293b;
+            border-top-color: var(--purple-light);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .stat-card:hover { border-color: var(--border-hover); }
+        .stat-num {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--purple-light), #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-lbl {
+            font-size: 10px;
+            color: #1e293b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: #0f172a;
+            font-size: 12px;
+            border-top: 1px solid #ffffff04;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-mark">🛡</div>
+            <div>
+                <div class="logo-text">DeepGuard</div>
+                <div class="logo-sub">AI Detection</div>
+            </div>
+        </a>
+        <div class="nav-pills">
+            <a href="/" class="active">🔍 Detect</a>
+            <a href="/history">📋 History</a>
+            <a href="/blockchain">⛓ Blockchain</a>
+        </div>
+        <div class="nav-status">
+            <div class="status-dot"></div>
+            Model Online
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-badge">
+            <div class="status-dot"></div>
+            MobileNetV2 + Blockchain Secured
+        </div>
+        <h1>
+            <span class="line1">Detect Deepfakes</span>
+            <span class="line2">With Confidence</span>
+        </h1>
+        <p class="hero-desc">
+            Upload any image or use your webcam. Our AI analyses it instantly and records every result on an immutable blockchain.
+        </p>
+        <div class="hero-tags">
+            <span class="tag">79.5% Accuracy</span>
+            <span class="tag">100K Training Images</span>
+            <span class="tag">SHA-256 Hashing</span>
+            <span class="tag">Tamper-Proof Records</span>
+            <span class="tag">Real-Time Analysis</span>
+        </div>
+    </div>
+
+    <!-- Upload Area -->
+    <div class="upload-wrap">
+
+        <div class="tab-row">
+            <button class="tab-pill active" onclick="switchTab('upload')">📁 Upload Image</button>
+            <button class="tab-pill" onclick="switchTab('webcam')">📷 Webcam Capture</button>
+        </div>
+
+        <div class="glass-card">
+
+            <!-- Upload -->
+            <div id="upload-section">
+                <form action="/upload" method="POST" enctype="multipart/form-data" id="upload-form">
+                    <div class="drop-zone" id="drop-zone">
+                        <div class="dz-icon-wrap">
+                            <div class="dz-icon-bg">🖼</div>
+                        </div>
+                        <div class="dz-title">Drop your image here</div>
+                        <div class="dz-sub">
+                            or <span class="dz-link" onclick="document.getElementById('fileInput').click()">browse to upload</span>
+                        </div>
+                        <div class="dz-formats">
+                            <span class="fmt-tag">JPG</span>
+                            <span class="fmt-tag">PNG</span>
+                            <span class="fmt-tag">WEBP</span>
+                            <span class="fmt-tag">GIF</span>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" name="file" accept="image/*">
+
+                    <div id="preview-box">
+                        <img id="preview-img" src="" alt="Preview">
+                        <div class="preview-bar">
+                            <span class="preview-name" id="file-name"></span>
+                            <button type="button" class="preview-change-btn" onclick="resetUpload()">↺ Change</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" type="submit" id="submit-btn" disabled>
+                        Analyse Image →
+                    </button>
+                    <div id="loading">
+                        <div class="loading-pill">
+                            <div class="spinner"></div>
+                            Running AI analysis...
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Webcam -->
+            <div id="webcam-section">
+                <div class="webcam-wrap">
+                    <video id="webcam-feed" autoplay playsinline></video>
+                    <div class="wc-placeholder" id="wc-placeholder">
+                        <div class="wc-icon">📷</div>
+                        <p>Click Start Camera to begin</p>
+                    </div>
+                    <canvas id="capture-canvas"></canvas>
+                </div>
+
+                <div id="captured-preview">
+                    <img id="captured-img" src="" alt="Captured">
+                    <div class="preview-bar">
+                        <span class="preview-name">Captured photo</span>
+                        <button type="button" class="preview-change-btn" onclick="retakePhoto()">↺ Retake</button>
+                    </div>
+                </div>
+
+                <div class="wc-btns">
+                    <button class="btn-ghost" id="start-cam-btn" onclick="startWebcam()">▶ Start Camera</button>
+                    <button class="btn-ghost" id="capture-btn" onclick="capturePhoto()" disabled>📸 Capture</button>
+                </div>
+
+                <form action="/upload" method="POST" enctype="multipart/form-data" id="webcam-form">
+                    <input type="file" id="wc-file" name="file" style="display:none;">
+                    <button type="button" class="btn-primary" id="wc-submit-btn" disabled onclick="submitWebcam()">
+                        Analyse Captured Photo →
+                    </button>
+                    <div id="webcam-loading">
+                        <div class="loading-pill">
+                            <div class="spinner"></div>
+                            Running AI analysis...
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num">79.5%</div>
+                <div class="stat-lbl">Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">100K</div>
+                <div class="stat-lbl">Training Images</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">SHA256</div>
+                <div class="stat-lbl">Hash Algorithm</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">⛓</div>
+                <div class="stat-lbl">Blockchain</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>© 2026 DeepGuard — AI-Based Deepfake Detection with Blockchain Verification</footer>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+            if (tab === 'upload') {
+                document.querySelectorAll('.tab-pill')[0].classList.add('active');
+                document.getElementById('upload-section').style.display = 'block';
+                document.getElementById('webcam-section').style.display = 'none';
+                stopWebcam();
+            } else {
+                document.querySelectorAll('.tab-pill')[1].classList.add('active');
+                document.getElementById('upload-section').style.display = 'none';
+                document.getElementById('webcam-section').style.display = 'block';
+            }
+        }
+
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files[0]) loadPreview(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', () => { if (fileInput.files[0]) loadPreview(fileInput.files[0]); });
+
+        function loadPreview(file) {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            fileInput.files = dt.files;
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('preview-img').src = e.target.result;
+                document.getElementById('file-name').textContent = file.name;
+                document.getElementById('preview-box').style.display = 'block';
+                document.getElementById('drop-zone').style.display = 'none';
+                document.getElementById('submit-btn').disabled = false;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetUpload() {
+            document.getElementById('preview-box').style.display = 'none';
+            document.getElementById('drop-zone').style.display = 'block';
+            document.getElementById('submit-btn').disabled = true;
+            fileInput.value = '';
+        }
+
+        document.getElementById('upload-form').addEventListener('submit', () => {
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').textContent = 'Analysing...';
+            document.getElementById('loading').style.display = 'block';
+        });
+
+        let stream = null, capturedBlob = null;
+
+        async function startWebcam() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                const v = document.getElementById('webcam-feed');
+                v.srcObject = stream;
+                v.style.display = 'block';
+                document.getElementById('wc-placeholder').style.display = 'none';
+                document.getElementById('capture-btn').disabled = false;
+                document.getElementById('start-cam-btn').textContent = '⏹ Stop';
+                document.getElementById('start-cam-btn').onclick = stopWebcam;
+            } catch { alert('Camera permission denied.'); }
+        }
+
+        function stopWebcam() {
+            if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+            document.getElementById('webcam-feed').style.display = 'none';
+            document.getElementById('wc-placeholder').style.display = 'flex';
+            document.getElementById('capture-btn').disabled = true;
+            document.getElementById('start-cam-btn').textContent = '▶ Start Camera';
+            document.getElementById('start-cam-btn').onclick = startWebcam;
+        }
+
+        function capturePhoto() {
+            const v = document.getElementById('webcam-feed');
+            const c = document.getElementById('capture-canvas');
+            c.width = v.videoWidth; c.height = v.videoHeight;
+            c.getContext('2d').drawImage(v, 0, 0);
+            c.toBlob(blob => {
+                capturedBlob = blob;
+                document.getElementById('captured-img').src = URL.createObjectURL(blob);
+                document.getElementById('captured-preview').style.display = 'block';
+                document.getElementById('wc-submit-btn').disabled = false;
+                stopWebcam();
+            }, 'image/jpeg');
+        }
+
+        function retakePhoto() {
+            document.getElementById('captured-preview').style.display = 'none';
+            document.getElementById('wc-submit-btn').disabled = true;
+            capturedBlob = null;
+            startWebcam();
+        }
+
+        function submitWebcam() {
+            if (!capturedBlob) return;
+            const file = new File([capturedBlob], 'webcam.jpg', { type: 'image/jpeg' });
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            document.getElementById('wc-file').files = dt.files;
+            document.getElementById('wc-submit-btn').disabled = true;
+            document.getElementById('wc-submit-btn').textContent = 'Analysing...';
+            document.getElementById('webcam-loading').style.display = 'block';
+            document.getElementById('webcam-form').submit();
+        }
+    </script>
+</body>
+</html>
